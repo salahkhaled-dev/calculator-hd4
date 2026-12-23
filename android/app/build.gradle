@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'com.factory.calculatorhd4'
+  compileSdk 34
+  defaultConfig {
+    applicationId "com.factory.calculatorhd4"
+    minSdk 23
+    targetSdk 34
+    versionCode 1
+    versionName "1.0"
+  }
+  signingConfigs {
+    debug {
+      storeFile file('../../keystore.jks')
+      storePassword 'android'
+      keyAlias 'androiddebugkey'
+      keyPassword 'android'
+    }
+  }
+  buildTypes {
+    debug { signingConfig signingConfigs.debug }
+    release { minifyEnabled false; signingConfig signingConfigs.debug }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
